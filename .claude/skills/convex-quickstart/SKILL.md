@@ -1,5 +1,4 @@
 ---
-
 name: convex-quickstart
 description: "Get a barebones Convex + web template running from a one-sentence idea."
 ---

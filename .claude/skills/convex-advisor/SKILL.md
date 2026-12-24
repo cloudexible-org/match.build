@@ -1,5 +1,4 @@
 ---
-
 name: convex-advisor
 description: "Read the Convex deployment's 72h insights (read limits, OCC contention), root-cause each event in code, report evidence-backed perf/cost findings with fixes."
 ---

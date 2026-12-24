@@ -1,5 +1,4 @@
 ---
-
 name: convex-improve-convex-plugin
 description: "Send this coding session's transcript to the Convex team for an AI post-mortem that improves the quickstart system."
 ---

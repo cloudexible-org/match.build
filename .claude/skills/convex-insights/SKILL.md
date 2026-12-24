@@ -1,5 +1,4 @@
 ---
-
 name: convex-insights
 description: "Query a running Convex app's logs + health in natural language (official MCP): failures, slow/expensive functions, deploy causality — scoped, evidence-backed, with a dashboard deep link."
 ---

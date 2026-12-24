@@ -1,5 +1,4 @@
 ---
-
 name: convex-explain-app
 description: "Explain an existing Convex app — data model + relationships, public vs internal functions, auth/ownership model, components, a request→data flow — read from the schema and function surface. Read-only."
 ---

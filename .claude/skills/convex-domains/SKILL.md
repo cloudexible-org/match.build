@@ -1,5 +1,4 @@
 ---
-
 name: convex-domains
 description: "Point a domain you already own at your Convex app (DNS records, custom-domain attach, auth-origin rebind)."
 ---

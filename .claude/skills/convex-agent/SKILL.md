@@ -1,5 +1,4 @@
 ---
-
 name: convex-agent
 description: "Add an AI agent / RAG backend (@convex-dev/agent) to the Convex app."
 ---

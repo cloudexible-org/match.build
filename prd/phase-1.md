@@ -15,10 +15,10 @@
 
 **Profiles.** An account can own any number of each:
 
-| Profile                | What it is                                                  | Created by                                                                                              | URL                                          |
-| ---------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **Matchmaker profile** | A tenant: one matchmaker's business and book of candidates. | The account holder, from the home page. Asks for a **username** (§1.1) and display name.                | `www.match.build/app/mm/<username>`          |
-| **Candidate profile**  | A person's membership in _one_ matchmaker's book.           | The matchmaker, when they onboard someone (§3.1). Linked to an account when the invitation is accepted. | `www.match.build/app/c/<matchmakerUsername>` |
+| Profile | What it is | Created by | URL |
+|---|---|---|---|
+| **Matchmaker profile** | A tenant: one matchmaker's business and book of candidates. | The account holder, from the home page. Asks for a **username** (§1.1) and display name. | `www.match.build/app/mm/<username>` |
+| **Candidate profile** | A person's membership in *one* matchmaker's book. | The matchmaker, when they onboard someone (§3.1). Linked to an account when the invitation is accepted. | `www.match.build/app/c/<matchmakerUsername>` |
 
 - The same account can be a candidate of several matchmakers, and a matchmaker at the same time.
 - An account is a candidate of a given matchmaker **at most once**. That is why the candidate URL is keyed by the matchmaker's username, and candidates never need a username of their own.
@@ -56,11 +56,11 @@ Extend the list rather than blocking substrings: a substring rule would reject l
 
 The app's root (`www.match.build/app/`) is a junction, not a destination. It only renders a picker when the account genuinely has two sides to choose between; otherwise it sends them where they were going:
 
-| The account owns       | `/app/`                         |
-| ---------------------- | ------------------------------- |
-| no matchmaker profile  | → `/app/c`, its own chat (§4.2) |
-| one matchmaker profile | → that workspace (§4.1)         |
-| two or more            | the picker below                |
+| The account owns | `/app/` |
+|---|---|
+| no matchmaker profile | → `/app/c`, its own chat (§4.2) |
+| one matchmaker profile | → that workspace (§4.1) |
+| two or more | the picker below |
 
 The UI allows one profile per account (§1), so in practice nobody sees the picker; it stays because that limit is a UI rule rather than a schema one, and an account that owns two must be able to open both.
 
@@ -159,17 +159,17 @@ In `/settings`: **Delete account**, confirmed with a fresh one-time code. The co
 
 Routes within the app (`apps/app`), which is mounted at `/app/` (§10) — the paths below are relative to that base:
 
-| Route                          | View                                                      |
-| ------------------------------ | --------------------------------------------------------- |
-| `/`                            | Home (§2)                                                 |
-| `/sign-in`                     | Sign-up / sign-in (name + email, then one-time code)      |
-| `/invite/:token`               | Invitation accept / decline                               |
-| `/mm/new`                      | Create matchmaker profile                                 |
-| `/mm/:username`                | Matchmaker workspace                                      |
-| `/mm/:username/c/:candidateId` | Matchmaker workspace with a conversation open             |
-| `/mm/:username/settings`       | Matchmaker profile settings (display name, business name) |
-| `/c/:matchmakerUsername`       | Candidate chat with that matchmaker                       |
-| `/settings`                    | Account settings: name, notifications, delete account     |
+| Route | View |
+|---|---|
+| `/` | Home (§2) |
+| `/sign-in` | Sign-up / sign-in (name + email, then one-time code) |
+| `/invite/:token` | Invitation accept / decline |
+| `/mm/new` | Create matchmaker profile |
+| `/mm/:username` | Matchmaker workspace |
+| `/mm/:username/c/:candidateId` | Matchmaker workspace with a conversation open |
+| `/mm/:username/settings` | Matchmaker profile settings (display name, business name) |
+| `/c/:matchmakerUsername` | Candidate chat with that matchmaker |
+| `/settings` | Account settings: name, notifications, delete account |
 
 The route only selects a workspace; access is checked on the server for every call (§9.2).
 
@@ -180,14 +180,12 @@ Three-column, mobile-first. On narrow viewports **only the centre column is visi
 **Left — conversation list.** Candidates sorted by recency, with unread indicators and membership markers (Invited, Declined, Left, Account deleted). Filter by status (active / paused / archived; default active). Search by name, email or handle. **Onboard** button.
 
 **Centre — conversation.**
-
 - The message timeline. Private messages carry the **"Only visible to you"** badge.
 - Membership badges: "Invited · not joined yet", "Declined", "<Name> left on <date>", "<Name> deleted their account on <date>".
 - For a pending invite: a banner with **Copy invite link**, **Resend**, **Change email**, **Revoke**. For left / declined / deleted: **Re-invite**.
 - Composer, only while `membership` is `joined`.
 
 **Right — candidate panel (collapsible).** Tabs:
-
 - **Details** (default) — name, email, social handles (editable); membership and invitation state; status (active / paused / archived).
 - **Notes** — private free-text notes; add, edit, remove (soft).
 - **History** — the audit trail (§5.2).
@@ -218,14 +216,14 @@ A candidate keeps no record of their matchmaker, so this panel is much thinner t
 
 Every change to state the matchmaker cares about, by anyone:
 
-| Area                    | Actions                                                                                                                                                                         |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Candidate details       | `candidate.created` (onboarded); `candidate.details_changed` (name, email, social handles); `candidate.status_changed` (paused, archived, reactivated)                          |
-| Invitations             | `invite.created`, `invite.sent`, `invite.resent`, `invite.email_changed`, `invite.revoked`, `invite.expired`, `invite.accepted` (with the accepting account), `invite.declined` |
-| Membership              | `membership.left` (with reason), `membership.account_deleted`, `membership.reinvited`                                                                                           |
-| Notes                   | `note.created`, `note.edited`, `note.removed`                                                                                                                                   |
-| Candidate's own account | `account.name_changed` — fanned out as one event per linked candidate record                                                                                                    |
-| Matchmaker profile      | `matchmaker.created`, `matchmaker.updated` (display name, business name). Shown in profile settings, not a candidate's trail.                                                   |
+| Area | Actions |
+|---|---|
+| Candidate details | `candidate.created` (onboarded); `candidate.details_changed` (name, email, social handles); `candidate.status_changed` (paused, archived, reactivated) |
+| Invitations | `invite.created`, `invite.sent`, `invite.resent`, `invite.email_changed`, `invite.revoked`, `invite.expired`, `invite.accepted` (with the accepting account), `invite.declined` |
+| Membership | `membership.left` (with reason), `membership.account_deleted`, `membership.reinvited` |
+| Notes | `note.created`, `note.edited`, `note.removed` |
+| Candidate's own account | `account.name_changed` — fanned out as one event per linked candidate record |
+| Matchmaker profile | `matchmaker.created`, `matchmaker.updated` (display name, business name). Shown in profile settings, not a candidate's trail. |
 
 Phase 2 adds fact and voice-profile actions to the same log.
 
@@ -237,7 +235,7 @@ The **History** tab lists a candidate's events newest first, paginated. Each ent
 
 - **When.**
 - **Who:** "You", the candidate ("Jane"), or "System" (e.g. invite expiry).
-- **What:** a readable sentence ("Changed email from _jane@gmial.com_ to _jane@gmail.com_"), with before → after values where there are any.
+- **What:** a readable sentence ("Changed email from *jane@gmial.com* to *jane@gmail.com*"), with before → after values where there are any.
 - **Why**, when known: the reason given for leaving.
 
 Filters: All · Details · Invitations & membership · Notes.
@@ -245,7 +243,7 @@ Filters: All · Details · Invitations & membership · Notes.
 ### 5.3 Guarantees
 
 - **Written in the same mutation as the change.** Every function that changes audited state calls one helper, `recordAudit(ctx, event)` in `convex/audit/helpers.ts`, inside its own transaction. A change without its audit event is impossible; nothing audits later via the scheduler.
-- **Append-only.** No function updates or deletes an audit event. The single exception is an erasure request (§12), which redacts the personal _values_ inside an event — the event, its action, its actor and its time are never touched.
+- **Append-only.** No function updates or deletes an audit event. The single exception is an erasure request (§12), which redacts the personal *values* inside an event — the event, its action, its actor and its time are never touched.
 - **Tenant-scoped.** Every candidate event carries `matchmakerId` and `candidateId`, and only that matchmaker can read it. Candidates never see the audit trail.
 - **Action names are a fixed list** in `convex/audit/rules.ts`, with a renderer that turns each action into the readable sentence.
 - Implemented as a regular domain (`convex/audit/`), not an isolated Convex component: the helper must write in the caller's transaction and be queried alongside candidate data.
@@ -290,8 +288,8 @@ export default defineSchema({
 
   matchmakers: defineTable({
     ownerUserId: v.id("users"),
-    username: v.string(), // chosen form, lowercase, may contain dots; used in URLs
-    usernameKey: v.string(), // canonical form, dots removed; unique
+    username: v.string(),            // chosen form, lowercase, may contain dots; used in URLs
+    usernameKey: v.string(),         // canonical form, dots removed; unique
     displayName: v.string(),
     createdAt: v.number(),
   })
@@ -304,11 +302,9 @@ export default defineSchema({
   candidates: defineTable({
     matchmakerId: v.id("matchmakers"),
     userId: v.optional(v.id("users")), // set when an invitation is accepted
-    name: v.optional(v.string()), // the matchmaker's label; falls back to the user's name
-    email: v.string(), // as invited, trimmed + lowercased
-    socialHandles: v.array(
-      v.object({ platform: socialPlatform, handle: v.string() }),
-    ),
+    name: v.optional(v.string()),      // the matchmaker's label; falls back to the user's name
+    email: v.string(),                 // as invited, trimmed + lowercased
+    socialHandles: v.array(v.object({ platform: socialPlatform, handle: v.string() })),
     // The person's side: are they connected to this matchmaker?
     // Phase 3 adds "applied" for Discover-page applications.
     membership: v.union(
@@ -321,32 +317,26 @@ export default defineSchema({
     membershipChangedAt: v.number(),
     leaveReason: v.optional(v.string()),
     // The open invitation. Absent once accepted, declined, revoked or expired.
-    invite: v.optional(
-      v.object({
-        tokenHash: v.string(), // SHA-256 of the link's token; the raw token is never stored
-        expiresAt: v.number(),
-        lastSentAt: v.optional(v.number()), // drives the resend rate limit
-      }),
-    ),
+    invite: v.optional(v.object({
+      tokenHash: v.string(),                 // SHA-256 of the link's token; the raw token is never stored
+      expiresAt: v.number(),
+      lastSentAt: v.optional(v.number()),    // drives the resend rate limit
+    })),
     // The matchmaker's side: their own workflow label, independent of membership.
-    status: v.union(
-      v.literal("active"),
-      v.literal("paused"),
-      v.literal("archived"),
-    ),
+    status: v.union(v.literal("active"), v.literal("paused"), v.literal("archived")),
     createdAt: v.number(),
   })
     .index("by_matchmaker_status", ["matchmakerId", "status"])
     .index("by_matchmaker_email", ["matchmakerId", "email"])
     .index("by_user_matchmaker", ["userId", "matchmakerId"])
-    .index("by_email_membership", ["email", "membership"]) // home page invitations
-    .index("by_invite_tokenHash", ["invite.tokenHash"]), // invite links
+    .index("by_email_membership", ["email", "membership"])  // home page invitations
+    .index("by_invite_tokenHash", ["invite.tokenHash"]),     // invite links
 
   conversations: defineTable({
     matchmakerId: v.id("matchmakers"),
     candidateId: v.id("candidates"),
-    lastSeq: v.number(), // last message of any visibility
-    lastPublicSeq: v.number(), // last message visible to the candidate
+    lastSeq: v.number(),                  // last message of any visibility
+    lastPublicSeq: v.number(),            // last message visible to the candidate
     lastMessageAt: v.number(),
     matchmakerLastReadSeq: v.number(),
     candidateLastReadSeq: v.number(),
@@ -357,34 +347,26 @@ export default defineSchema({
   messages: defineTable({
     matchmakerId: v.id("matchmakers"),
     conversationId: v.id("conversations"),
-    seq: v.number(), // monotonic within conversation, allocated from conversations.lastSeq
-    author: v.union(
-      v.literal("matchmaker"),
-      v.literal("candidate"),
-      v.literal("system"),
-    ),
+    seq: v.number(),                      // monotonic within conversation, allocated from conversations.lastSeq
+    author: v.union(v.literal("matchmaker"), v.literal("candidate"), v.literal("system")),
     authorUserId: v.optional(v.id("users")),
     visibility: v.union(v.literal("everyone"), v.literal("matchmaker")),
     source: v.union(
       v.literal("typed"),
-      v.literal("imported"), // pasted prior conversation from onboarding
+      v.literal("imported"),              // pasted prior conversation from onboarding
       v.literal("system"),
     ),
     body: v.string(),
     sentAt: v.number(),
   })
     .index("by_conversation", ["conversationId", "seq"])
-    .index("by_conversation_visibility", [
-      "conversationId",
-      "visibility",
-      "seq",
-    ]),
+    .index("by_conversation_visibility", ["conversationId", "visibility", "seq"]),
 
   notes: defineTable({
     matchmakerId: v.id("matchmakers"),
     candidateId: v.id("candidates"),
     body: v.string(),
-    removedAt: v.optional(v.number()), // "removed" in the UI; the row stays
+    removedAt: v.optional(v.number()),    // "removed" in the UI; the row stays
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index("by_candidate", ["candidateId"]),
@@ -402,18 +384,14 @@ export default defineSchema({
       v.object({ type: v.literal("system"), job: v.string() }), // e.g. "invite_expiry"
       // phase 2 adds { type: "agent", agent, model }
     ),
-    action: v.string(), // from the fixed list in convex/audit/rules.ts
-    entityTable: v.string(), // "candidates" (incl. invitations) | "notes" | "matchmakers" | "users"
+    action: v.string(),              // from the fixed list in convex/audit/rules.ts
+    entityTable: v.string(),         // "candidates" (incl. invitations) | "notes" | "matchmakers" | "users"
     entityId: v.string(),
-    changes: v.optional(
-      v.array(
-        v.object({
-          field: v.string(),
-          before: v.optional(v.string()), // JSON-encoded
-          after: v.optional(v.string()),
-        }),
-      ),
-    ),
+    changes: v.optional(v.array(v.object({
+      field: v.string(),
+      before: v.optional(v.string()), // JSON-encoded
+      after: v.optional(v.string()),
+    }))),
     relatedEntityId: v.optional(v.string()),
     reason: v.optional(v.string()),
     createdAt: v.number(),
@@ -454,11 +432,7 @@ export default defineSchema({
     ),
     scheduledFor: v.number(),
     sentAt: v.optional(v.number()),
-  }).index("by_conversation_user_channel", [
-    "conversationId",
-    "userId",
-    "channel",
-  ]),
+  }).index("by_conversation_user_channel", ["conversationId", "userId", "channel"]),
 });
 ```
 
@@ -468,7 +442,7 @@ export default defineSchema({
 - **Two fields for candidate state.** `membership` is the person's side; `status` is the matchmaker's workflow. A candidate who left can still be archived; keeping them separate avoids a combined status explosion.
 - **Uniqueness is enforced in mutations**, since Convex has no unique constraints: one `usernameKey` across matchmakers; one candidate per `(matchmakerId, email)`; one candidate per `(matchmakerId, userId)`.
 - **Account deletion and Convex Auth.** Convex Auth links a new sign-in to an existing user with the same email by default. Override `createOrUpdateUser` so a user with `deletedAt` is never reused.
-- **Erasure** is the one thing that writes over existing rows rather than adding to them, and §5.3's append-only guarantee is narrowed to match: an erasure redacts the _values_ inside an audit event's `changes` and `reason`, and never removes, reorders or rewrites an event. What happened, when, and who did it all survive an erasure; only the person does not.
+- **Erasure** is the one thing that writes over existing rows rather than adding to them, and §5.3's append-only guarantee is narrowed to match: an erasure redacts the *values* inside an audit event's `changes` and `reason`, and never removes, reorders or rewrites an event. What happened, when, and who did it all survive an erasure; only the person does not.
 - **Notification delays and VAPID keys** are deployment env vars, declared in `convex.config.ts` (§8.2 and §12): `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `NOTIFICATION_PUSH_DELAY_SECONDS`, `NOTIFICATION_EMAIL_DELAY_SECONDS`. All optional: without the keys the app offers email only.
 - **The deletion confirmation code** (§3.5) is not in the schema above: the built `users` table also carries an optional `deletionCode` (`{ codeHash, expiresAt, attempts }`), holding only the SHA-256 of the six digits, cleared once spent, replaced, or guessed at too often. It is not a credential — only `users.deleteAccount` accepts it, and only from the account that asked for it — so it can't be used to sign in.
 - **Remove the template's demo `messages` table and `convex/messages.ts`** before this schema lands; they collide with the table above.
@@ -480,19 +454,19 @@ export default defineSchema({
 
 Domains under `packages/api/convex/`, each split into `rules.ts` / `mutations.ts` / `queries.ts` / `helpers.ts` (plus `actions.ts` where a domain calls out of Convex) per `CLAUDE.md`:
 
-| Domain           | What it owns                                                                                                                                                                                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `users/`         | Accounts: the account name, the deletion code and the deletion fan-out across every matchmaker who holds a record of the person (§3.5).                                                                                                         |
-| `matchmakers/`   | Matchmaker profiles, the username rules and the reserved list (§1.1, §1.2).                                                                                                                                                                     |
-| `candidates/`    | The candidate row: onboarding it (§3.1, which also creates its `conversations` row and the imported private message), editing its details, the matchmaker's `status` label, and leaving (§3.4).                                                 |
-| `invites/`       | The open invitation on that row (§3.2): issuing, resending, revoking, changing the email, accepting, declining, and the expiry job.                                                                                                             |
-| `messages/`      | The thread: reading and writing `messages`, and the `conversations` counters and read markers they move (§3.3, §8.1).                                                                                                                           |
-| `notes/`         | The matchmaker's private notes on a candidate (§4.1).                                                                                                                                                                                           |
-| `audit/`         | `recordAudit`, the fixed action list and the renderer behind the History tab (§5). Queries only — nothing writes an event except through the helper, inside the caller's own transaction.                                                       |
+| Domain | What it owns |
+|---|---|
+| `users/` | Accounts: the account name, the deletion code and the deletion fan-out across every matchmaker who holds a record of the person (§3.5). |
+| `matchmakers/` | Matchmaker profiles, the username rules and the reserved list (§1.1, §1.2). |
+| `candidates/` | The candidate row: onboarding it (§3.1, which also creates its `conversations` row and the imported private message), editing its details, the matchmaker's `status` label, and leaving (§3.4). |
+| `invites/` | The open invitation on that row (§3.2): issuing, resending, revoking, changing the email, accepting, declining, and the expiry job. |
+| `messages/` | The thread: reading and writing `messages`, and the `conversations` counters and read markers they move (§3.3, §8.1). |
+| `notes/` | The matchmaker's private notes on a candidate (§4.1). |
+| `audit/` | `recordAudit`, the fixed action list and the renderer behind the History tab (§5). Queries only — nothing writes an event except through the helper, inside the caller's own transaction. |
 | `notifications/` | All three channels: the per-account `notificationSettings` (both switches and the panel's seen watermark), push subscriptions, the coalescing table, the delay and throttle rules, the sending action, and the derived in-app feed (§8.1–§8.3). |
-| `email/`         | Outgoing mail: the message bodies, the `emailOutbox` record of what was sent, and the Resend hand-off. Sign-in codes included, so `auth.ts` and the admin app share one sender.                                                                 |
-| `admin/`         | The platform admin app's cross-tenant functions (audit trail, sign-in codes, erasure), each behind `requirePlatformAdmin`. See §9.3 and §12.                                                                                                    |
-| `waitlist/`      | The marketing site's sign-up form. No tenant, no auth: the one domain `apps/www` talks to.                                                                                                                                                      |
+| `email/` | Outgoing mail: the message bodies, the `emailOutbox` record of what was sent, and the Resend hand-off. Sign-in codes included, so `auth.ts` and the admin app share one sender. |
+| `admin/` | The platform admin app's cross-tenant functions (audit trail, sign-in codes, erasure), each behind `requirePlatformAdmin`. See §9.3 and §12. |
+| `waitlist/` | The marketing site's sign-up form. No tenant, no auth: the one domain `apps/www` talks to. |
 
 Two departures from the earlier plan, which had `candidates/` carry invitations and a single `conversations/` domain carry conversations and messages:
 
@@ -507,11 +481,11 @@ Two departures from the earlier plan, which had `candidates/` carry invitations 
 
 Email is used for exactly three things, all sent from `match.build` through the Convex Resend component. **Email is not a conversation channel**: there is no reply-by-email and no inbound mail.
 
-| Email                    | From                                                                | Content                                                                                                                                     |
-| ------------------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sign-in code             | `no-reply@match.build`                                              | One-time code                                                                                                                               |
-| Invitation               | `invites@match.build`, display name = the matchmaker's display name | "<Display name> invited you to match.build" + invite link                                                                                   |
-| New-message notification | `notifications@match.build`                                         | "You have a new message from <name>" + link. **No message content:** conversations are sensitive, and inbox previews are visible to others. |
+| Email | From | Content |
+|---|---|---|
+| Sign-in code | `no-reply@match.build` | One-time code |
+| Invitation | `invites@match.build`, display name = the matchmaker's display name | "<Display name> invited you to match.build" + invite link |
+| New-message notification | `notifications@match.build` | "You have a new message from <name>" + link. **No message content:** conversations are sensitive, and inbox previews are visible to others. |
 
 Only `match.build` needs DNS setup for sending (SPF, DKIM, DMARC).
 
@@ -528,7 +502,7 @@ All three channels are driven by **read markers**:
 - **Throttling:** after an email is sent for a conversation, no further email for that conversation until the recipient has read it. Push: at most one per conversation per minute.
 - Users can switch **push and email** off in `/settings`. The in-app panel has no switch: it shows what the app would show anyway, one screen further in.
 - Matchmakers are also notified when an invitation is accepted, and when a candidate leaves or deletes their account.
-- The delays, coalescing and throttling above are about _leaving_ the app. The panel has none of them: it is read from the same state at the moment it is opened (§8.3).
+- The delays, coalescing and throttling above are about *leaving* the app. The panel has none of them: it is read from the same state at the moment it is opened (§8.3).
 
 ### 8.2 Web push
 
@@ -544,7 +518,7 @@ The bell in the app's header, on every signed-in page: what is waiting on this a
 - **Derived, never stored.** There is no feed table and nothing writes a feed row. The list is a projection of `conversations`, `candidates` and the same read markers the other two channels run on: conversations with messages past this reader's marker, memberships that changed recently, and invitations open for their address. A stored "you have unread messages" is a copy that can be wrong, and a notification for a message that isn't there is worse than no notification.
 - **One item per conversation**, saying how many messages are waiting and who from — **never what they say**. The reason the email doesn't quote a message doesn't stop at the inbox: a panel is read over someone's shoulder too.
 - **Seen is not read.** Opening the panel sets one watermark for the account (`notificationSettings.feedSeenAt`) and marks nothing else. A conversation's own read marker still moves only while its thread is open, so quieting the bell leaves the workspace's unread count standing and does not cancel a push or email already scheduled. The badge means "new since you last looked".
-- **Both roles at once.** An account that is a matchmaker _and_ somebody else's candidate sees all of it in one list. A candidate who has left is told nothing, the same rule the send path applies.
+- **Both roles at once.** An account that is a matchmaker *and* somebody else's candidate sees all of it in one list. A candidate who has left is told nothing, the same rule the send path applies.
 - **A membership change stops being news after 30 days** — nothing ever "reads" an acceptance, so without a window a quiet workspace would list who joined it last year. An open invitation has no window: it is waiting on an answer for as long as it is open, and it expires on its own.
 
 ### 8.4 Sign-in
@@ -577,13 +551,13 @@ Candidate conversations include sexual orientation, religion, health and family 
 
 - **Roles:** the matchmaker is the data controller for their candidates; the platform is a processor. This needs a data-processing agreement in the terms.
 - **Consent:** the accept screen carries a privacy notice: the matchmaker keeps the conversation on the platform, including after the candidate leaves or deletes their account.
-- **Retention:** nothing is deleted (§6). A formal erasure request is handled by a platform admin at `/admin/erasure`, which **anonymises rather than deletes**: the person's name, address and handles are replaced everywhere they appear — their account, every matchmaker's candidate record, and the values inside the audit trail — while the conversations, notes and events themselves stay. Each matchmaker keeps a complete record of work they did; none of them can tell who it was with. Message and note _text_ is deliberately out of scope — see open decisions.
+- **Retention:** nothing is deleted (§6). A formal erasure request is handled by a platform admin at `/admin/erasure`, which **anonymises rather than deletes**: the person's name, address and handles are replaced everywhere they appear — their account, every matchmaker's candidate record, and the values inside the audit trail — while the conversations, notes and events themselves stay. Each matchmaker keeps a complete record of work they did; none of them can tell who it was with. Message and note *text* is deliberately out of scope — see open decisions.
 
 ---
 
 ## 10. Platform & hosting
 
-- **Domain: `match.build`** (bought 2026-09-21, replacing the interim `aileenlancif.com`). Production is served from one origin, `https://www.match.build`, routed by path: the marketing site at `/`, the app at `/app/`, the platform admin app at `/admin/`, HTTP actions at `/api/`. The apex redirects to `www`. The brand is the domain itself, written lowercase — **match.build** — while _matchmaker_ stays the word for the role and the tenant, in the product's copy and in the code.
+- **Domain: `match.build`** (bought 2026-09-21, replacing the interim `aileenlancif.com`). Production is served from one origin, `https://www.match.build`, routed by path: the marketing site at `/`, the app at `/app/`, the platform admin app at `/admin/`, HTTP actions at `/api/`. The apex redirects to `www`. The brand is the domain itself, written lowercase — **match.build** — while *matchmaker* stays the word for the role and the tenant, in the product's copy and in the code.
 - **One origin, routed by path — decided.** Convex's static hosting routes by path only, so serving `app.` and `www.` as separate subdomains would have meant either host-aware dispatch in `convex/http.ts` or hosting the marketing site somewhere else. Neither buys anything the paths don't already give: one origin means one certificate, one auth issuer, one `CONVEX_SITE_URL`, and no cross-origin hop between the marketing site's CTA and the app. The app therefore keeps its Vite `base` of `/app/`, and `BrowserRouter` takes its `basename` from `import.meta.env.BASE_URL` (`apps/app/src/main.tsx`), so the base is set in one place and the routes below are written without it. The marketing site's CTAs link to `/app/`.
 - **Auth:** Convex Auth (`@convex-dev/auth`) with an email one-time-code provider. Replaces turbostack's Clerk wiring. Convex validates session tokens through the OpenID discovery document at `<site>/.well-known/openid-configuration`, which has to sit at the site root. So `convex/http.ts` owns the whole URL space: `/.well-known/…` for auth, `/api/…` for HTTP actions, then the static sites as catch-alls (`/app/…`, then `/`).
 - Nothing in `apps/www` may need a Node server at request time. All server logic lives in Convex.
@@ -592,14 +566,14 @@ Candidate conversations include sexual orientation, religion, health and family 
 
 ## 11. Build order
 
-1. _Done._ **Auth & foundations:** Convex Auth with email OTP; `users` override with `deletedAt` and `createOrUpdateUser`; access helpers; `recordAudit` and the action list; schema; home page skeleton. Remove the demo `messages` table and Clerk.
-2. _Done._ **Matchmaker profiles:** create (username rules, reserved list), workspace route, settings.
-3. _Done._ **Onboarding:** Onboard form → candidate + conversation + private imported message + invitation.
-4. _Done._ **Invitations:** invite email, `/invite/:token`, home-page invitations, accept/decline, resend/revoke/change email, expiry job.
-5. _Done._ **Chat:** real-time messaging on both sides, read markers, private-message badge, candidate view.
-6. _Done._ **Candidate panel:** Details, Notes, History.
-7. _Done._ **Leaving & account deletion.**
-8. _Done._ **Notifications:** delayed email, web push, PWA manifest and service worker, settings.
+1. *Done.* **Auth & foundations:** Convex Auth with email OTP; `users` override with `deletedAt` and `createOrUpdateUser`; access helpers; `recordAudit` and the action list; schema; home page skeleton. Remove the demo `messages` table and Clerk.
+2. *Done.* **Matchmaker profiles:** create (username rules, reserved list), workspace route, settings.
+3. *Done.* **Onboarding:** Onboard form → candidate + conversation + private imported message + invitation.
+4. *Done.* **Invitations:** invite email, `/invite/:token`, home-page invitations, accept/decline, resend/revoke/change email, expiry job.
+5. *Done.* **Chat:** real-time messaging on both sides, read markers, private-message badge, candidate view.
+6. *Done.* **Candidate panel:** Details, Notes, History.
+7. *Done.* **Leaving & account deletion.**
+8. *Done.* **Notifications:** delayed email, web push, PWA manifest and service worker, settings.
 
 **Done when:** a friendly matchmaker can onboard real candidates and run conversations in the app for a week without falling back to DMs.
 
@@ -609,6 +583,6 @@ Candidate conversations include sexual orientation, religion, health and family 
 
 ## 12. Open decisions (phase 1)
 
-- ~~**Hosting on two subdomains** (§10).~~ _Resolved:_ one origin, routed by path. `www.match.build` serves the marketing site at `/`, the app at `/app/`, the admin app at `/admin/` and HTTP actions at `/api/`; the apex redirects to `www`. See §10 for why the subdomain split was dropped rather than deferred again.
-- **Erasure requests.** _Resolved for identifiers._ "Nothing is deleted" conflicted with a right-to-erasure request; the resolution is to erase the **person**, not the record (§9.3, `admin.mutations.eraseAccount`). Still open, and still needing legal review before real candidates are onboarded: **whether an erasure reaches into message and note text.** Those are free text, a matchmaker's notes are their own words, and the matchmaker is the controller — so how far a given request goes is their call, not something the platform should decide for them. Today the tooling leaves that text alone and the admin page says so. Tracked in [#2](https://github.com/cloudexible-org/match.build/issues/2).
+- ~~**Hosting on two subdomains** (§10).~~ *Resolved:* one origin, routed by path. `www.match.build` serves the marketing site at `/`, the app at `/app/`, the admin app at `/admin/` and HTTP actions at `/api/`; the apex redirects to `www`. See §10 for why the subdomain split was dropped rather than deferred again.
+- **Erasure requests.** *Resolved for identifiers.* "Nothing is deleted" conflicted with a right-to-erasure request; the resolution is to erase the **person**, not the record (§9.3, `admin.mutations.eraseAccount`). Still open, and still needing legal review before real candidates are onboarded: **whether an erasure reaches into message and note text.** Those are free text, a matchmaker's notes are their own words, and the matchmaker is the controller — so how far a given request goes is their call, not something the platform should decide for them. Today the tooling leaves that text alone and the admin page says so. Tracked in [#2](https://github.com/cloudexible-org/match.build/issues/2).
 - **Notification delays.** 30 s push / 5 min email are starting points; tune with the first matchmaker. Now deployment settings (`NOTIFICATION_PUSH_DELAY_SECONDS`, `NOTIFICATION_EMAIL_DELAY_SECONDS`), so tuning needs no deploy; the defaults are still the numbers above. Waits on the pilot ([#1](https://github.com/cloudexible-org/match.build/issues/1)).
