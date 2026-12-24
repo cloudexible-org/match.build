@@ -1,4 +1,5 @@
 ---
+
 name: convex-sentinel
 description: "Set up Sentinel production error capture in your own Convex deployment."
 ---

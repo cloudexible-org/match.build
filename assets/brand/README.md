@@ -10,12 +10,12 @@ pnpm build:icons
 which copies the SVG favicons and renders the PNG sizes into each app's static
 directory. Nothing under `apps/*/public/` is hand-edited.
 
-| File | What it is |
-| --- | --- |
-| `mark.svg` | The mark alone, in `currentColor`, transparent. Inline it (a React component, an `<svg>` in markup) so it takes the colour around it — loaded through `<img>` it has no colour to inherit and renders black. |
-| `icon.svg` | The app tile: cream mark on brand wine, rounded. The favicon and the source of every PNG icon. |
-| `icon-maskable.svg` | Full-bleed tile with the mark pulled into the central 80%, for Android's `purpose: "maskable"` crop. |
-| `icon-admin.svg` | The same mark on graphite, for the platform admin app, so its tab never reads as the candidate app. |
+| File                | What it is                                                                                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mark.svg`          | The mark alone, in `currentColor`, transparent. Inline it (a React component, an `<svg>` in markup) so it takes the colour around it — loaded through `<img>` it has no colour to inherit and renders black. |
+| `icon.svg`          | The app tile: cream mark on brand wine, rounded. The favicon and the source of every PNG icon.                                                                                                               |
+| `icon-maskable.svg` | Full-bleed tile with the mark pulled into the central 80%, for Android's `purpose: "maskable"` crop.                                                                                                         |
+| `icon-admin.svg`    | The same mark on graphite, for the platform admin app, so its tab never reads as the candidate app.                                                                                                          |
 
 ## The mark
 

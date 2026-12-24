@@ -72,6 +72,7 @@ date alone without Git.
 
 ```markdown
 ### 2026-08-18 - 3f2a91c
+
 Set up teams, members, and standups with indexes on teamId and postedAt. Added
 the first query and mutation for posting a standup. Convex features: schema,
 indexes, query, mutation (`convex/schema.ts`, `convex/standups.ts`).
@@ -81,6 +82,7 @@ For a working tree update without a new commit, label the entry `working tree`:
 
 ```markdown
 ### 2026-08-21 - working tree
+
 Added the submission screen and wired it to the existing create mutation
 (`src/components/SubmissionForm.tsx`).
 ```
@@ -99,6 +101,7 @@ Do not write this:
 
 ```markdown
 ### 2026-08-28 - 4c1d90a
+
 Round trip proven. A claim went out from claims-1949@example.com, a human
 replied from Gmail, and the webhook routed the reply back onto the case.
 ```
@@ -107,6 +110,7 @@ Write this:
 
 ```markdown
 ### 2026-08-28 - 4c1d90a
+
 Round trip proven on the dev deployment. A claim sent from the case inbox, the
 reply arrived through the signed AgentMail webhook, and thread routing moved the
 case to negotiating (`convex/http.ts`, `convex/letters.ts`).
@@ -121,25 +125,25 @@ paths, and env var names such as `AGENTMAIL_INBOX_ID` stay. Values do not.
 Use code and configuration as proof. Match equivalent imports and names when a
 project wraps the Convex APIs.
 
-| Evidence | Log as |
-|---|---|
-| `defineSchema`, `defineTable` | schema, tables |
-| `.index(` | indexes |
-| `.searchIndex(` | full-text search |
-| `.vectorIndex(` or vector search calls | vector search |
-| `query`, `internalQuery` | queries |
-| `mutation`, `internalMutation` | mutations |
-| `action`, `internalAction` | actions |
-| `httpAction`, `httpRouter` | HTTP actions |
-| `crons` | crons |
-| `ctx.scheduler` | scheduled functions |
-| `storage.` | file storage |
-| `useQuery` | realtime queries |
-| `usePaginatedQuery` | paginated queries |
-| `app.use(` in `convex.config.ts` | registered component |
-| `@convex-dev/auth` plus `convex/auth.ts` or `auth.config.ts` | Convex Auth |
-| `convex/auth.config.ts` naming an external provider domain | that provider in Auth |
-| `convexGateway(` in an action | AI Gateway; its argument is the model id |
+| Evidence                                                     | Log as                                   |
+| ------------------------------------------------------------ | ---------------------------------------- |
+| `defineSchema`, `defineTable`                                | schema, tables                           |
+| `.index(`                                                    | indexes                                  |
+| `.searchIndex(`                                              | full-text search                         |
+| `.vectorIndex(` or vector search calls                       | vector search                            |
+| `query`, `internalQuery`                                     | queries                                  |
+| `mutation`, `internalMutation`                               | mutations                                |
+| `action`, `internalAction`                                   | actions                                  |
+| `httpAction`, `httpRouter`                                   | HTTP actions                             |
+| `crons`                                                      | crons                                    |
+| `ctx.scheduler`                                              | scheduled functions                      |
+| `storage.`                                                   | file storage                             |
+| `useQuery`                                                   | realtime queries                         |
+| `usePaginatedQuery`                                          | paginated queries                        |
+| `app.use(` in `convex.config.ts`                             | registered component                     |
+| `@convex-dev/auth` plus `convex/auth.ts` or `auth.config.ts` | Convex Auth                              |
+| `convex/auth.config.ts` naming an external provider domain   | that provider in Auth                    |
+| `convexGateway(` in an action                                | AI Gateway; its argument is the model id |
 
 Check all manifest dependency sections when identifying auth and component
 packages. Search nested manifests in monorepos. A package name proves only that

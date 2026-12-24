@@ -37,12 +37,12 @@ Built on [turbostack](https://github.com/cloudexible-org/turbostack).
 
 ### URL layout (one origin)
 
-| Path | Served by |
-|---|---|
-| `/` | `www` static-hosting instance (`apps/www/out`) |
-| `/app/…` | `app` static-hosting instance (`apps/app/dist`, SPA fallback) |
+| Path       | Served by                                                                                |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| `/`        | `www` static-hosting instance (`apps/www/out`)                                           |
+| `/app/…`   | `app` static-hosting instance (`apps/app/dist`, SPA fallback)                            |
 | `/admin/…` | `admin` static-hosting instance (`apps/admin/dist`, SPA fallback) — platform admins only |
-| `/api/…` | Convex HTTP actions in `packages/api/convex/http.ts` (e.g. the Resend inbound webhook) |
+| `/api/…`   | Convex HTTP actions in `packages/api/convex/http.ts` (e.g. the Resend inbound webhook)   |
 
 The mounts are configured in `packages/api/convex/convex.config.ts`.
 
@@ -165,10 +165,10 @@ Production is served at **https://www.match.build**. DNS is on Cloudflare;
 custom domains need the Convex Pro plan. The production deployment has two
 custom domains:
 
-| Domain | Convex side | Serves |
-| --- | --- | --- |
-| `www.match.build` | HTTP actions (`.convex.site`), overrides `CONVEX_SITE_URL` | `/` (www), `/app/` (app), `/api/`, `/.well-known/` (auth) |
-| `api.match.build` | API (`.convex.cloud`), overrides `CONVEX_CLOUD_URL` | The WebSocket/HTTP client API. The sites are built against it, so removing it breaks them until they are rebuilt. |
+| Domain            | Convex side                                                | Serves                                                                                                            |
+| ----------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `www.match.build` | HTTP actions (`.convex.site`), overrides `CONVEX_SITE_URL` | `/` (www), `/app/` (app), `/api/`, `/.well-known/` (auth)                                                         |
+| `api.match.build` | API (`.convex.cloud`), overrides `CONVEX_CLOUD_URL`        | The WebSocket/HTTP client API. The sites are built against it, so removing it breaks them until they are rebuilt. |
 
 The apex `match.build` redirects to `www`. Nothing is hosted on Vercel.
 
@@ -202,7 +202,7 @@ To set it up again, or to move to a new domain:
 6. Point sign-in at the new origin. On a production deployment without auth
    keys yet, run
    `pnpm --filter @repo/api auth:setup --prod --site-url https://www.<domain>/app`
-   (see *Auth* below). If the keys already exist, change only the URL, since
+   (see _Auth_ below). If the keys already exist, change only the URL, since
    rotating the keys signs everyone out:
    `npx convex env set SITE_URL https://www.<domain>/app --prod`
 7. Email: verify the domain in Resend, set `RESEND_API_KEY` on production,

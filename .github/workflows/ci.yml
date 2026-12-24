@@ -61,4 +61,3 @@ jobs:
           # prerendering never opens a connection. Everything else the apps read
           # is optional and is skipped when absent.
           NEXT_PUBLIC_CONVEX_URL: https://ci-build-placeholder.convex.cloud
-

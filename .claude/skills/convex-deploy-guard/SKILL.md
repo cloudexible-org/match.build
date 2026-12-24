@@ -1,4 +1,5 @@
 ---
+
 name: convex-deploy-guard
 description: "Classify + announce the target Convex deployment before any deployment-affecting command; fresh explicit consent for prod actions; session read-only mode."
 ---

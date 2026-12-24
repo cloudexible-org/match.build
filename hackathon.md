@@ -17,11 +17,13 @@
 ## Log
 
 ### 2026-09-19 - ac539c4
+
 Created the project and wrote the product spec (`PRD.md`): matchmaker and
 candidate roles, a multi-tenant data model, a three-agent AI design, email
 through Resend, and a build order that ships a working inbox before any AI.
 
 ### 2026-09-19 - 118de65
+
 Scaffolded the monorepo from the turbostack template — a Vite app, a Next.js
 marketing site as a static export, shared UI, Playwright. Both frontends are
 served from the Convex deployment by static-hosting instances (`/` and `/app/`),
@@ -31,10 +33,12 @@ component, HTTP actions, schema, query, mutation
 (`packages/api/convex/convex.config.ts`, `packages/api/convex/http.ts`).
 
 ### 2026-09-19 - d259c6c
+
 Dev tooling: both frontends load their env vars from Doppler under `pnpm dev`
 instead of hand-copied `.env.local` files (`doppler.yaml`).
 
 ### 2026-09-19 - 2699bf6
+
 Made the Playwright suite safe to run from several git worktrees at once: per-run
 ports, a per-worktree local Convex backend under a lock so two backends never
 share one database, and test servers that never point at the cloud deployment.
@@ -42,6 +46,7 @@ Verified with two worktrees running concurrently
 (`apps/e2e/playwright.config.ts`, `apps/e2e/scripts/convex-local.mjs`).
 
 ### 2026-09-19 - b156647
+
 The waitlist backend: a `waitlist` table indexed by email, a public `join`
 mutation that validates, normalises and dedupes sign-ups without revealing who is
 already on the list, and an internal paginated query to read them. Validation
@@ -50,6 +55,7 @@ features: schema, index, mutation, internal query, pagination
 (`packages/api/convex/waitlist/`).
 
 ### 2026-09-19 - 59b130f
+
 Replaced the template landing page with the marketing site: a product still of a
 thread with an AI-suggested reply, how it works, features, the "AI drafts, you
 decide" principles, privacy, FAQ, and a waitlist form calling the `join` mutation
@@ -57,6 +63,7 @@ from the static site. Covered by Playwright specs
 (`apps/www/components/landing/`).
 
 ### 2026-09-19 - f578000
+
 Reworked the spec into a `prd/` folder of phases. Phase 1 is final: accounts that
 can own several matchmaker and candidate profiles, onboarding by invitation,
 in-app chat only, notifications, an append-only audit trail, and a "nothing is
@@ -64,11 +71,13 @@ deleted" rule. Email stops being a conversation channel and auth moves from Cler
 to Convex Auth; AI and matching stay drafts.
 
 ### 2026-09-19 - 3ebacab
+
 Rewrote the marketing copy for phase 1: the invitation flow, chat in the app,
 "candidates" rather than "clients", and AI framed as coming next
 (`apps/www/components/landing/`).
 
 ### 2026-09-19 - d5c0997
+
 Phase 1 step 1: sign-in with Convex Auth — an email plus a six-digit code, one
 flow for sign-in and sign-up, then a name step for new accounts, keeping one
 account per email and never reusing a deleted one. Codes go out through Resend
@@ -81,6 +90,7 @@ mutations, internal functions, HTTP actions, typed env vars
 (`packages/api/convex/auth.ts`, `users/`, `audit/`, `http.ts`).
 
 ### 2026-09-19 - ac07f1f
+
 Dev and deployment plumbing: an interim production domain documented but not
 deployed, local dev serving both sites from one origin with Vite proxying
 everything outside `/app` to Next, and `auth.config.ts` reading the site URL
@@ -88,18 +98,21 @@ through the generated typed env so `convex dev` typechecks
 (`apps/app/vite.config.ts`, `packages/api/convex/auth.config.ts`).
 
 ### 2026-09-19 - 18f403b
+
 Seeded the dev deployment with six accounts, one per flow state. The seed only
 adds what is missing, and refuses to run unless the site URL is on `.localhost`
 with no Resend key set, so it can never touch production
 (`packages/api/convex/seed/dev/`).
 
 ### 2026-09-19 - 1df4681
+
 Production went live on the interim domain: the marketing site at `/`, the app at
 `/app/`, auth discovery and HTTP actions on the same origin, a second custom
 domain for the client API, and sign-in codes from the verified domain
 (`README.md`, `apps/app/src/main.tsx`).
 
 ### 2026-09-19 - 7002ca9
+
 Phase 1 step 2: any account can create a matchmaker profile and open its
 workspace. Usernames are validated by shared rules and unique on a canonical key
 with dots removed, so `jane.smith` is taken once `janesmith` exists. Profile and
@@ -108,6 +121,7 @@ URL cannot be used to probe for usernames. Convex features: mutations, queries,
 indexes (`packages/api/convex/matchmakers/`).
 
 ### 2026-09-19 - b9fc40e
+
 Phase 1 step 3: onboarding a candidate. One mutation writes the candidate, their
 conversation, the pasted DM history as a private first message, an open invite and
 the audit events, so a half-onboarded candidate cannot exist. Invite links are
@@ -116,6 +130,7 @@ the token's hash are stored, yet the same link can be copied again at any time
 (`packages/api/convex/candidates/mutations.ts`, `invites/helpers.ts`).
 
 ### 2026-09-19 - 73d043d
+
 Phase 1 step 4: invitations end to end. The email goes out from a scheduled
 action and re-derives its token from the nonce, so no token sits in the
 scheduler's stored arguments. Accepting links the account and opens the chat, and
@@ -127,6 +142,7 @@ Convex features: scheduled functions, actions, mutations
 (`packages/api/convex/invites/`).
 
 ### 2026-09-19 - 5c4c8b9
+
 A third frontend: the platform admin app at `/admin/`, on the same deployment and
 origin. It carries the platform-wide audit trail with its filters in the URL, and
 a page that issues a sign-in code for any account so support can reproduce a
@@ -138,6 +154,7 @@ Convex features: paginated queries, indexes, queries, mutations, registered
 component (`packages/api/convex/admin/`, `apps/admin/`).
 
 ### 2026-09-19 - ae9e09a
+
 Rebuilt how the e2e suite gets its data: each spec file seeds its own world in
 `beforeAll`, namespaced per file and run, so no file can touch another's rows.
 That reaches states the UI cannot produce quickly — an expired invite that still
@@ -148,6 +165,7 @@ tenant-isolation, phone-layout and axe accessibility suites; 38 tests became 81
 (`apps/e2e/scenario.ts`, `packages/api/convex/seed/e2e/scenario.ts`).
 
 ### 2026-09-19 - 2ec76b5
+
 Phase 1 step 5: chat. Both sides hold one conversation and see each other's
 messages without a refresh, proven by driving two browser sessions at once. One
 sequence per conversation is allocated server-side so ordering cannot race, and
@@ -159,6 +177,7 @@ paginated queries, realtime queries, indexes, mutations
 (`packages/api/convex/messages/`, `apps/app/src/chat/`).
 
 ### 2026-09-19 - f7879a3
+
 Phase 1 step 6: the candidate panel — Details, private Notes with add, edit and
 soft remove, and a History tab reading the audit trail, paginated and filtered by
 area. The sentences are rendered from the recorded events rather than written at
@@ -167,6 +186,7 @@ paginated queries, indexes, queries, mutations (`packages/api/convex/notes/`,
 `audit/queries.ts`, `apps/app/src/workspace/candidate-panel.tsx`).
 
 ### 2026-09-19 - f1b40a3
+
 The panel's three tabs became collapsible sections, and the header gained a
 light/dark/system control. Writing it found that dark had never worked when
 chosen: the design tokens only defined their dark values inside a
@@ -176,6 +196,7 @@ class, so it now asserts the rendered colour and scans dark mode for contrast
 (`apps/app/src/theme/`, `packages/ui/src/styles/theme.css`).
 
 ### 2026-09-20 - 96f8fcd
+
 Phase 1 step 7: leaving, and account deletion. A candidate can leave with an
 optional reason and nothing is removed from the matchmaker — thread, notes and
 trail stay readable, and re-inviting relinks the same record so one person keeps
@@ -190,6 +211,7 @@ actions, scheduled functions, indexes (`packages/api/convex/users/`,
 `apps/app/src/pages/account-settings.tsx`).
 
 ### 2026-09-20 - 2d0f09c
+
 Phase 1 step 8, the last of phase 1: notifications. A message you don't open
 reaches you by push after ~30 seconds and by email after ~5 minutes; one you do
 open reaches you not at all. Nothing is sent when a message is written — a job is
@@ -205,11 +227,13 @@ browser silently drops. The app also became installable. Convex features: schedu
 (`packages/api/convex/notifications/`, `apps/app/src/notifications/`).
 
 ### 2026-09-21 - 4d72d10
+
 Renamed the product from Matchmaker to match.build across the apps, the specs and
 the copy, along with the dev hostname and the Doppler project. "Matchmaker" stays
-where it means the *role*, so this touched the product name only.
+where it means the _role_, so this touched the product name only.
 
 ### 2026-09-21 - 360b65b
+
 Erasure requests (`/admin/erasure`), for the one place where the "nothing is
 deleted" rule and a right-to-erasure request genuinely conflict: it erases the
 **person**, not the record. A name, address and handles go everywhere they appear
@@ -219,12 +243,13 @@ matchmaker keeps a full history of their work attached to a candidate nobody can
 be identified from. The append-only guarantee is narrowed rather than broken: an
 erasure redacts the personal values inside an event and never removes, reorders or
 rewrites one. It runs in one transaction with ceilings, because a half-erased
-person is worse than a refusal that says so, and message and note *text* is out of
+person is worse than a refusal that says so, and message and note _text_ is out of
 scope — the matchmaker's call as data controller. Convex features:
 mutations, indexes, queries (`packages/api/convex/admin/mutations.ts`,
 `apps/admin/src/pages/erasure.tsx`).
 
 ### 2026-09-21 - 0f0ad37
+
 The candidate side became a three-column chat shell at `/app/c`, mirroring the
 matchmaker workspace from the other side: their matchmakers on the left with open
 invitations as badged cards, the thread in the middle, who that matchmaker is on
@@ -233,6 +258,7 @@ remounting the shell, and `/` routes by whether the account owns a matchmaker
 profile (`apps/app/src/candidate/`, `apps/app/src/shell/`).
 
 ### 2026-09-21 - d6583f8
+
 Reached a model for the first time, through the **Convex AI Gateway** — no
 provider key in the deployment, since the gateway holds the credentials.
 Registered `@convex-dev/agent` for threads and message history, with the
@@ -241,6 +267,7 @@ features: actions, registered component, typed env vars
 (`packages/api/convex/ai/`).
 
 ### 2026-09-21 - 2e7a08f
+
 Three AI agents — conversation, candidate profile, voice profile — each with a
 model and a standing instruction in an `aiAgentSettings` row, edited by a platform
 admin at `/admin/ai` and audited on every change. Nothing in the code supplies a
@@ -249,6 +276,7 @@ something. Convex features: schema, mutations, queries, indexes
 (`packages/api/convex/ai/`, `seed/ai/`).
 
 ### 2026-09-21 - 4ced6f7
+
 Candidate and matchmaker **profiles** replaced the old notes table: one document
 per candidate holding `facts` keyed by a registry of ~48 typed fields plus
 free-text `notes`, every value carrying who wrote it, when, and any agent's
@@ -258,12 +286,14 @@ rather than a second copy of it. Convex features: schema, mutations, queries,
 indexes (`packages/api/convex/candidateProfiles/`, `profiles/`).
 
 ### 2026-09-21 - a8924ed
+
 A notifications overlay under the bell, built against a fixed sample first so the
 UI could be judged before there was anything to read. Opening it marks everything
 read; the dots are snapshotted so the list still says which were new while it is
 on screen (`apps/app/src/notifications/`).
 
 ### 2026-09-21 - a5294d4
+
 Suggestion cards above the composer: one row per kind, one card showing, arrows
 through the rest. Two of the four kinds have a source today — the open proposals
 on a candidate's profile and on the matchmaker's voice — and a proposal is
@@ -272,6 +302,7 @@ writes proposals, a state only an agent can otherwise reach
 (`apps/app/src/chat/`, `packages/api/convex/seed/dev/`).
 
 ### 2026-09-21 - 60041b6
+
 The notifications panel started reading the backend. The feed is **derived on
 every read, not stored** — unread conversations, recent membership changes and
 waiting invitations, merged newest-first — so it cannot disagree with the
@@ -280,6 +311,7 @@ account and leaves the conversation's own read marker alone. Convex features:
 queries, indexes (`packages/api/convex/notifications/`).
 
 ### 2026-09-21 - 4687fbb
+
 The reply suggester, the feature phase 2 exists for: a candidate writes, and a few
 seconds later one to three drafts wait above the composer in the matchmaker's own
 voice, each with Send, Edit and Dismiss. One agent thread per conversation is
@@ -290,6 +322,7 @@ Convex features: actions, scheduled functions, mutations, indexes, agent compone
 (`packages/api/convex/replySuggestions/`).
 
 ### 2026-09-21 - ae6b79a
+
 The **match board** and the matching algorithm behind it
 (`/app/mm/:username/matches`): cards produced by a nightly cron that scores every
 pair in every book, in five columns at this point — `33a5abc` and `129812e` below
@@ -303,6 +336,7 @@ Convex features: crons, scheduled functions, mutations, queries, indexes
 (`packages/api/convex/crons.ts`, `matches/`, `apps/app/src/matches/`).
 
 ### 2026-09-21 - 74ef310
+
 An AI switch per conversation: drafted replies can be turned off for one candidate
 and back on, and absent means on, so only the exception is stored. Off cancels the
 pending job, stales the drafts on offer and deletes the agent thread through the
@@ -313,6 +347,7 @@ features: mutations, queries, scheduled functions, schema, typed env vars, agent
 component (`packages/api/convex/replySuggestions/`).
 
 ### 2026-09-21 - c1abe5a
+
 Matches moved into the candidate panel as its first section, drawing the same card
 the board draws with the stage as a badge, since a panel has no columns to say it
 with. `matches.queries.forCandidate` reads `by_candidateAId` and `by_candidateBId`
@@ -322,6 +357,7 @@ puts this person second. Convex features: queries, indexes
 `apps/app/src/workspace/candidate-matches.tsx`).
 
 ### 2026-09-21 - 33a5abc
+
 The board drops to three columns, **superseding the five above**: `Reviewing` and
 `Mutual interest` described the matchmaker rather than the match, so unseen-ness
 became a dot on the card, and `Suggested` became `Proposed` because a matchmaker's
@@ -333,6 +369,7 @@ out any more, because nothing needs hiding. Convex features: schema, mutations,
 queries, indexes (`packages/api/convex/matches/`, `apps/app/src/matches/board.tsx`).
 
 ### 2026-09-21 - f0ee80a
+
 Tooling, not product: demo clips of the working app for the pitch deck.
 `pnpm capture:demo` drives the app through a real feature and writes timed frames
 plus a manifest; `pnpm render:demo` turns those into an mp4, a GIF and a poster.
@@ -344,6 +381,7 @@ test world without sharing the suite, `apps/e2e` split into `tooling/harness`
 `docs/demo-videos.md`).
 
 ### 2026-09-21 - e3cffdd
+
 A drafted reply takes the whole row above the composer, its arrows moved inside the
 card's own header beside the `‹ 1/2 ›` counter. The header's two ways into settings
 now say which is which — **Account settings** and **Profile settings** — and below
@@ -352,6 +390,7 @@ hidden and unreachable at 380px; the bell and the theme stay out of the menu
 (`apps/app/src/components/app-header.tsx`, `packages/ui/src/components/menu.tsx`).
 
 ### 2026-09-21 - ca36424
+
 Made the PRD say what got built — the reply suggester had been running for three
 days while seven sections still called it proposed. The pass turned up one real
 defect: `@convex-dev/agent` was admitted on the single condition that an erasure
@@ -360,24 +399,27 @@ creating a thread per conversation without `eraseAccount` learning how. Recorded
 in the file and in `convex.config.ts` rather than quietly fixed (`prd/`).
 
 ### 2026-09-21 - 4a5e92d
+
 A dev seed with a book worth matching: sixteen filled-in profiles and a board of
 twenty-one cards, including thin pairs and pairs the filters refuse outright. The
-seed runs the *real* scoring pass rather than writing cards directly — a board the
+seed runs the _real_ scoring pass rather than writing cards directly — a board the
 nightly run could never have produced is one you cannot learn anything from — then
 moves cards into every state a card can be in, and pairs two people by hand so the
 manual badge is on the board. Convex features: mutations, scheduled functions
 (`packages/api/convex/seed/dev/`).
 
 ### 2026-09-21 - a18040a
+
 The marketing site stops promising what already shipped: drafted replies and the
 board were still in the roadmap callout days after each went out, and are feature
-cards now, with a fourth step in *How it works* for the board. A test pins that
+cards now, with a fourth step in _How it works_ for the board. A test pins that
 from both sides — shipped AI must be a card, unshipped AI must be in the callout —
 because the old test asserted the reverse and passed happily for two build steps
 after that stopped being true (`apps/www/`,
 `tooling/e2e/specs/www/landing.spec.ts`).
 
 ### 2026-09-21 - 9fe1faa
+
 **The last two of the three agents now write.** A candidate says something about
 themselves and a few seconds later it is on their profile, or waiting above the
 composer as a proposal with their own words beside it; every twentieth message a
@@ -394,6 +436,7 @@ component (`packages/api/convex/candidateProfiles/actions.ts`,
 `matchmakerProfiles/`, `admin/mutations.ts`).
 
 ### 2026-09-21 - a3cbec6
+
 Board follow-ups. A card is marked seen by an explicit button, because unseen cards
 sort first and marking on read reordered a card out from under whoever was reading
 it, and `seed:dev:reset` empties the board for a fresh seed — the only thing in the
@@ -401,16 +444,18 @@ product that deletes rows, and refused anywhere but a dev deployment. The board
 also became the page, filling the frame and scrolling inside itself, after two
 separate causes of a page that scrolled into nothing: a minimum height on columns
 that had already given up their slack, and an `sr-only` label on a card with no
-positioned ancestor, which made the *document* its containing block so no scroll
+positioned ancestor, which made the _document_ its containing block so no scroll
 container clipped it. Convex features: mutations (`apps/app/src/matches/`,
 `packages/api/convex/seed/dev/mutations.ts`).
 
 ### 2026-09-21 - 3ead424
+
 The conversation header's controls say what they are: the per-conversation switch
 for drafted replies reads **AI**, and **Details** is gone from `lg` up, where the
 panel it opened already sits alongside (`apps/app/src/chat/suggestions-toggle.tsx`).
 
 ### 2026-09-21 - 129812e
+
 Closed became a column of its own, hidden until it is asked for, and the way in is
 the count — "14 closed · 3 together" — which moved from under the board up beside
 the other controls, so a closed card is read exactly where a live one is. It is
@@ -419,6 +464,7 @@ that lit up under a dragged card and then refused it would be a column that lied
 (`apps/app/src/matches/board.tsx`).
 
 ### 2026-09-21 - 6f2685f
+
 The AI control became Base UI's `Switch`, **superseding the toggle above**,
 because a ghost button wearing `role="switch"` by hand had the semantics of a
 switch without the affordance of one. The wrapping label is load-bearing: Base UI
@@ -427,10 +473,11 @@ role announces on or off by itself, where the old name "Turn off drafted replies
 was an instruction (`packages/ui/src/components/switch.tsx`).
 
 ### 2026-09-21 - bdfada0
+
 **The candidate panel reads as a record, not a form.** A fact was three lines with
 a permanent row carrying Edit and Clear; it is one line now, the whole row being
-the edit control, and Details stopped being 480px of standing form with a *Save
-details* button. Both sections render the same rows (`panel-record.tsx`), so the
+the edit control, and Details stopped being 480px of standing form with a _Save
+details_ button. Both sections render the same rows (`panel-record.tsx`), so the
 next section added inherits the answer instead of inventing a third one.
 Provenance is marked only where it carries information: a value a model touched
 gets a visible ✦. History is grouped by day, gathering consecutive runs rather
@@ -439,6 +486,7 @@ always drawn now, faintly, because hover-only on a phone means never
 (`apps/app/src/workspace/`).
 
 ### 2026-09-21 - 4dbd315
+
 **What the AI is costing, at `/admin/usage`.** Every call that leaves this
 deployment for a model records its tokens, added up by day, by agent, by model and
 by matchmaker over a window of 1, 7 or 30 days. Tokens and money are kept apart,
@@ -452,6 +500,7 @@ queries, actions (`packages/api/convex/aiUsage/`,
 `apps/admin/src/pages/ai-usage.tsx`).
 
 ### 2026-09-21 - f1b767b
+
 A mark of our own — two overlapping circles with the ground they share filled in,
 because a match is what two people have in common — and `pnpm build:icons` draws
 every app's icons from four SVGs in `assets/brand/`. All three apps had been
@@ -460,6 +509,7 @@ admin tab and a candidate tab looked identical in a tab strip (`assets/brand/`,
 `scripts/build-icons.mjs`).
 
 ### 2026-09-21 - 2b52ddb
+
 A profile keeps a **date of birth and no longer an age**: an age is true for one
 year and nothing stored beside it knows which year that was, so a profile written
 last spring quietly matched on a number that had gone wrong. The agent can only

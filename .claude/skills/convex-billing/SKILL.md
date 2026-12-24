@@ -1,4 +1,5 @@
 ---
+
 name: convex-billing
 description: "Add Stripe billing/payments to the Convex app via @convex-dev/stripe (checkout + webhook + gating)."
 ---
@@ -13,6 +14,7 @@ Wire Stripe to Convex using @convex-dev/stripe: a checkout action, an httpAction
 
 1. Install the component: `npm install @convex-dev/stripe`.
 2. Create `convex/convex.config.ts`:
+
    ```ts
    import { defineApp } from 'convex/server';
    import stripe from '@convex-dev/stripe/convex.config.js';
@@ -22,6 +24,7 @@ Wire Stripe to Convex using @convex-dev/stripe: a checkout action, an httpAction
    ```
 3. Store Stripe keys in Convex env (use the `env` micro power): `STRIPE_SECRET_KEY` (sk_test_… / sk_live_…) and `STRIPE_WEBHOOK_SECRET` (whsec_…).
 4. Create `convex/http.ts` to register the webhook route (the component handles signature verification automatically):
+
    ```ts
    import { httpRouter } from 'convex/server';
    import { components } from './_generated/api';
@@ -31,6 +34,7 @@ Wire Stripe to Convex using @convex-dev/stripe: a checkout action, an httpAction
    export default http;
    ```
 5. Create `convex/billing.ts` with a checkout action and a subscription-gate query:
+
    ```ts
    import { action, query } from './_generated/server';
    import { components } from './_generated/api';

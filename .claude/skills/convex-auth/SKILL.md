@@ -1,4 +1,5 @@
 ---
+
 name: convex-auth
 description: "Add authentication (passkeys/OAuth) to the current Convex app, including the auth.config.ts wiring."
 ---

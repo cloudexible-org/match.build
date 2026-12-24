@@ -33,7 +33,7 @@ screen was never introduced. Two things fix that, and both live in this file.
 
 **Maya is a person before she is a screen.** The narration names her in the
 first eight words, over the shot of her own book with her name already in the
-header, and then follows *her* through one stretch of work — onboarding Aisha,
+header, and then follows _her_ through one stretch of work — onboarding Aisha,
 clearing the morning's thread, approving what the agent heard, asking for pairs.
 The scenes are beats in that, not entries in a feature list, and the words that
 open each one ("A week later", "While she works", "That record is what it is all
@@ -56,9 +56,9 @@ into a film.
 
 ### 1 · Out of the DMs — 0:03 – 0:20
 
-*On screen: Maya's book, three candidates → Onboard → an address, a name, an
+_On screen: Maya's book, three candidates → Onboard → an address, a name, an
 Instagram handle, the DMs pasted in → the thread arrives with its history,
-marked "Only visible to you".*
+marked "Only visible to you"._
 
 > This is Maya — an independent matchmaker whose entire book lived in Instagram
 > DMs. So the first thing she does is paste the conversation she has already had
@@ -69,8 +69,8 @@ marked "Only visible to you".*
 
 **Card:** The morning inbox
 
-*On screen: the book in one column, Sam's thread in the next, a reply already
-drafted above the composer → she edits it → she sends it.*
+_On screen: the book in one column, Sam's thread in the next, a reply already
+drafted above the composer → she edits it → she sends it._
 
 > A week later, her whole book is one screen. And the thread that needs her most
 > already has a reply drafted — in her voice, by OpenAI through Convex's AI
@@ -80,8 +80,8 @@ drafted above the composer → she edits it → she sends it.*
 
 **Card:** The profile writes itself
 
-*On screen: Sam mentions children → the Profile panel → a proposed fact quoting
-his own sentence → approved → the History entry naming both of them.*
+_On screen: Sam mentions children → the Profile panel → a proposed fact quoting
+his own sentence → approved → the History entry naming both of them._
 
 > While she works, the record fills itself in. Sam mentions children in passing,
 > and the agent does not touch his profile. It proposes the change, and quotes
@@ -92,8 +92,8 @@ his own sentence → approved → the History entry naming both of them.*
 
 **Card:** Finding the pairs
 
-*On screen: an empty board over a full book → **Find matches** → scored cards
-with reasons → one card expanded → moved to Introduced.*
+_On screen: an empty board over a full book → **Find matches** → scored cards
+with reasons → one card expanded → moved to Introduced._
 
 > That record is what it is all for. When Maya asks for pairs, the run is real —
 > a deterministic scorer over every profile, in Convex. No model. Every card
@@ -104,8 +104,8 @@ with reasons → one card expanded → moved to Introduced.*
 
 **Card:** From the other side
 
-*On screen: Maya's thread including her private note → dissolve → the same
-thread as Sam, without it → he replies.*
+_On screen: Maya's thread including her private note → dissolve → the same
+thread as Sam, without it → he replies._
 
 > Sam sees all of this from the other end — or rather, he sees most of it. The
 > note Maya wrote to herself is not there. Same thread, two identities, and the
@@ -115,7 +115,7 @@ thread as Sam, without it → he replies.*
 
 **Card:** Live, at both ends
 
-*On screen: her laptop beside his phone. He types, he sends, and both move.*
+_On screen: her laptop beside his phone. He types, he sends, and both move._
 
 > And they are in it together. Sam writes from his phone; Maya's book moves.
 > No polling, no refresh — that is a Convex subscription.
@@ -124,8 +124,8 @@ thread as Sam, without it → he replies.*
 
 **Card:** What it costs
 
-*On screen: the admin usage page — generations, tokens, dollars, by agent and
-by model.*
+_On screen: the admin usage page — generations, tokens, dollars, by agent and
+by model._
 
 > One last thing Maya needs: what her assistant costs her. Every token is
 > counted and priced — by agent, by day, by model.
@@ -145,7 +145,7 @@ by model.*
 - **Read the subtitle, not the page.** Each one is on screen for about as long
   as its own words take to say, so the timing looks after itself.
 - **Let the long holds sit.** The quote under the proposal, the reasons on a
-  match card and the cost tiles all need a moment to be *read*.
+  match card and the cost tiles all need a moment to be _read_.
 - **Say "she", not "the user".** The film is about one person's afternoon, and
   the first judging criterion is everyday usefulness.
 - **Record the audio separately** and lay it over the mp4 with
@@ -163,13 +163,13 @@ Three things on screen are seeded rather than earned in the take, because the
 Convex AI gateway needs a paid Cloud deployment and the captures run against a
 **local anonymous** backend that cannot make a model call:
 
-| What | Real in production? |
-|---|---|
-| The **drafted reply** in scene 2 | Yes — written by the conversation agent. Only the take's copy is seeded. |
-| The **proposed fact** in scene 3 | Yes — written by the candidate-profile agent. Same. |
-| The **token counts** in scene 7 | Yes — every generation records its own. The rows here are a fortnight's worth, seeded. |
+| What                             | Real in production?                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
+| The **drafted reply** in scene 2 | Yes — written by the conversation agent. Only the take's copy is seeded.               |
+| The **proposed fact** in scene 3 | Yes — written by the candidate-profile agent. Same.                                    |
+| The **token counts** in scene 7  | Yes — every generation records its own. The rows here are a fortnight's worth, seeded. |
 
-Everything a person *does* with those in the film — editing the draft, sending
+Everything a person _does_ with those in the film — editing the draft, sending
 it, approving the proposal, moving the card — is the real product, and the match
 board's run in scene 4 is genuinely computed during the take.
 

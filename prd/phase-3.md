@@ -3,7 +3,7 @@
 **Status:** Draft, **except §2, §4 and the first half of §5, which are built** — see
 [Built so far](#built-so-far). The rest still needs design, especially the
 introduction moment (§6).
-**Depends on:** [phase-2.md](phase-2.md) — matching runs on structured facts. **The dependency is only half met, and the board was built anyway.** Phase 2 built the `candidateProfiles` those facts live in, and the board reads them (`matches/helpers.ts`: a candidate with no facts is left out of the run rather than scored against everyone at zero). What phase 2 has *not* built is the extractor that fills a profile from the conversation, so every fact the scorer reads today was typed by a matchmaker by hand. That is the right order — a scorer that could not be fed by hand could not be checked by hand either — but it means the board's usefulness is capped by how much somebody has typed, and phase 2 step 3 is what lifts that cap.
+**Depends on:** [phase-2.md](phase-2.md) — matching runs on structured facts. **The dependency is only half met, and the board was built anyway.** Phase 2 built the `candidateProfiles` those facts live in, and the board reads them (`matches/helpers.ts`: a candidate with no facts is left out of the run rather than scored against everyone at zero). What phase 2 has _not_ built is the extractor that fills a profile from the conversation, so every fact the scorer reads today was typed by a matchmaker by hand. That is the right order — a scorer that could not be fed by hand could not be checked by hand either — but it means the board's usefulness is capped by how much somebody has typed, and phase 2 step 3 is what lifts that cap.
 **Goal:** help the matchmaker find, track and make introductions within their own book, and let new candidates find matchmakers.
 
 ---
@@ -24,25 +24,25 @@ stage lands:
 2. **Every score is symmetric**, because a pair is unordered. One-sided
    preferences are evaluated both ways and averaged.
 3. **A score is only as good as its coverage.** Two near-empty profiles agree
-   about everything, so a card needs a score *and* enough profile behind it.
+   about everything, so a card needs a score _and_ enough profile behind it.
 
 What changed from the draft below, deliberately:
 
-| Draft | Built | Why |
-|---|---|---|
-| `origin: "ai"` | `origin: "algorithm"` | Nothing about a card came from a model. |
-| `reasoning: string` | `signals: {key, weight, earned, detail}[]` | The arithmetic the run did, rather than prose about it. The draft's two response
-fields are gone with the column they fed. A card shows the strongest few and the weakest one. |
-| Five columns + a Rejected lane | Three columns + a `closed` state off the board | Two columns described the matchmaker, not the match; and a rejection and a wedding are one event (§2). |
-| `candidateAResponse` / `candidateBResponse` | gone | A no ends the match and is recorded on the closing record; a yes is implied by the matchmaker doing the next thing. |
-| `rejectedBy` + `rejectionReason` + `outcome` | `closedAs` + `closedBy` + `closingNote` | One closing record, because there is one way a match ends. `system` is the nightly run taking its own suggestion back. |
-| *Open:* one match per unordered pair | `pairKey`, unique | The ids are stored sorted; the pair is the key. It is what stops tonight's run re-suggesting last night's pair. |
-| *Open:* rejected lane ageing period | No lane, so nothing ages | Closed matches sit behind a summary line: out of the way rather than out of reach. |
-| `score`, no notion of confidence in the data behind it | plus `coverage` | Rule 3 above needs somewhere to live. |
+| Draft                                                                                         | Built                                          | Why                                                                                                                    |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `origin: "ai"`                                                                                | `origin: "algorithm"`                          | Nothing about a card came from a model.                                                                                |
+| `reasoning: string`                                                                           | `signals: {key, weight, earned, detail}[]`     | The arithmetic the run did, rather than prose about it. The draft's two response                                       |
+| fields are gone with the column they fed. A card shows the strongest few and the weakest one. |
+| Five columns + a Rejected lane                                                                | Three columns + a `closed` state off the board | Two columns described the matchmaker, not the match; and a rejection and a wedding are one event (§2).                 |
+| `candidateAResponse` / `candidateBResponse`                                                   | gone                                           | A no ends the match and is recorded on the closing record; a yes is implied by the matchmaker doing the next thing.    |
+| `rejectedBy` + `rejectionReason` + `outcome`                                                  | `closedAs` + `closedBy` + `closingNote`        | One closing record, because there is one way a match ends. `system` is the nightly run taking its own suggestion back. |
+| _Open:_ one match per unordered pair                                                          | `pairKey`, unique                              | The ids are stored sorted; the pair is the key. It is what stops tonight's run re-suggesting last night's pair.        |
+| _Open:_ rejected lane ageing period                                                           | No lane, so nothing ages                       | Closed matches sit behind a summary line: out of the way rather than out of reach.                                     |
+| `score`, no notion of confidence in the data behind it                                        | plus `coverage`                                | Rule 3 above needs somewhere to live.                                                                                  |
 
 **Not built, and named here so it isn't mistaken for missing:** the AI second
 stage (§5), anything candidate-facing — the board records the two yeses as the
-matchmaker *heard* them, and nothing is sent to either party (§6) — outcome
+matchmaker _heard_ them, and nothing is sent to either party (§6) — outcome
 capture beyond a free-text field, the Discover page (§3), and the reminders
 agent.
 
@@ -148,7 +148,7 @@ arithmetic the run actually did, rather than prose about it.
 Reuse phase 2's "foreground emits signal → background worker processes it" mechanism:
 
 - **Match candidate generator:** cheap pre-filter on `hard_constraint` facts, then AI compatibility reasoning on the shortlist; writes `suggested` matches with score and reasoning.
-  - *Built:* the pre-filter and a weighted score, as a nightly cron that fans
+  - _Built:_ the pre-filter and a weighted score, as a nightly cron that fans
     out one transaction per book (`convex/crons.ts`, `convex/matches/`). It
     only ever revises its own untouched suggestions, which is what makes it
     safe to run every night. The AI reasoning on the shortlist is not built;
@@ -161,7 +161,7 @@ Reuse phase 2's "foreground emits signal → background worker processes it" mec
 - **Discover page:** listing criteria, public profile content, spam/abuse controls on applications.
 - ~~**Rejected lane ageing period.**~~ There is no lane. A closed match sits
   behind a summary line under the board, and stays there.
-- **Outcome capture:** *partly answered.* Closing a match records one of two
+- **Outcome capture:** _partly answered._ Closing a match records one of two
   outcomes and a note, and the matchmaker is asked at the moment they close it.
   Whether two is the right number — whether `engaged`, `married` and `stayed
   friends` earn their place — is open, and wants a real matchmaker rather than

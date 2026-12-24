@@ -21,22 +21,22 @@ joins them in, which is also the order the narration in
 [`demo-script.md`](./demo-script.md) is written against — change the two
 together.
 
-| Name | What it shows | For |
-|---|---|---|
-| `onboard-invite` | The book → Onboard → an address, a handle, the DMs pasted in → the thread, history and all, marked "Only visible to you" | The problem: a book that lives in Instagram DMs, and the one move that gets it out |
-| `inbox-ai-reply` | The book → Sam's thread → a reply already drafted → edited → sent | The core claim: better than running a book out of Instagram DMs |
-| `profile-builds-itself` | A proposed fact, quoting the sentence it came from → approved → named in the History | "AI drafts, you decide", and the audit trail behind it |
-| `match-board` | An empty board over a full book → **a real scoring run** → a card's reasons → moved to Introduced | What the book is *for*, and that the scorer explains itself |
-| `candidate-view` | Maya's thread, private note and all → the same thread as Sam, without it | Tenancy, shown rather than claimed |
-| `realtime-two-up` | Her laptop beside his phone; he sends, both move | Convex subscriptions, in the only form that proves anything |
-| `admin-ai-cost` | Tokens and dollars, by agent, by day, by model | That the AI is metered, and the product costed |
+| Name                    | What it shows                                                                                                            | For                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `onboard-invite`        | The book → Onboard → an address, a handle, the DMs pasted in → the thread, history and all, marked "Only visible to you" | The problem: a book that lives in Instagram DMs, and the one move that gets it out |
+| `inbox-ai-reply`        | The book → Sam's thread → a reply already drafted → edited → sent                                                        | The core claim: better than running a book out of Instagram DMs                    |
+| `profile-builds-itself` | A proposed fact, quoting the sentence it came from → approved → named in the History                                     | "AI drafts, you decide", and the audit trail behind it                             |
+| `match-board`           | An empty board over a full book → **a real scoring run** → a card's reasons → moved to Introduced                        | What the book is _for_, and that the scorer explains itself                        |
+| `candidate-view`        | Maya's thread, private note and all → the same thread as Sam, without it                                                 | Tenancy, shown rather than claimed                                                 |
+| `realtime-two-up`       | Her laptop beside his phone; he sends, both move                                                                         | Convex subscriptions, in the only form that proves anything                        |
+| `admin-ai-cost`         | Tokens and dollars, by agent, by day, by model                                                                           | That the AI is metered, and the product costed                                     |
 
 Two of them need more than the defaults:
 
 - **`realtime-two-up` films two pages at once.** The Director takes a
   `companion` page and photographs it at every beat under the same frame name;
   the renderer pastes the pair side by side before it encodes anything. See
-  *Two screens at once* below.
+  _Two screens at once_ below.
 - **`admin-ai-cost` drives `apps/admin`, not `apps/app`.** Its filename starts
   with `admin-`, which is what the `capture-admin` project in
   `playwright.config.ts` matches to give it the right `baseURL`. Any future
@@ -50,11 +50,11 @@ pnpm --filter marketing exec playwright test captures/demos/inbox-ai-reply.spec.
 
 Three files are rendered into `.scratch/marketing/demos/<name>/out/`:
 
-| File | For |
-|---|---|
-| `<name>.mp4` | 1920×1080 — the clip on a slide, or `<video>` on the site |
-| `<name>.gif` | 800px, 12fps, palette-optimised — email and chat, the only format that animates everywhere |
-| `<name>-poster.png` | closing frame — a still slide, `<video poster>`, email fallback |
+| File                | For                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------ |
+| `<name>.mp4`        | 1920×1080 — the clip on a slide, or `<video>` on the site                                  |
+| `<name>.gif`        | 800px, 12fps, palette-optimised — email and chat, the only format that animates everywhere |
+| `<name>-poster.png` | closing frame — a still slide, `<video poster>`, email fallback                            |
 
 Nothing is uploaded anywhere, and nothing is written into the repo.
 `.scratch/` is gitignored, so re-rendering costs nothing and puts no binaries
@@ -70,7 +70,7 @@ intermediate `xfade` frames behind for inspection.
 ## Why frames and a manifest, rather than a recording
 
 Playwright records video directly, and that was the obvious first thing to try.
-The problem is that a recording's pacing is the *run's* pacing: every Convex
+The problem is that a recording's pacing is the _run's_ pacing: every Convex
 round trip and every `waitFor` lands in the finished clip as dead air, and the
 length changes from run to run. A ten-second demo cannot be cut from that by
 trimming.
@@ -81,7 +81,7 @@ mattering: a step that took four seconds to settle becomes one frame held for
 900ms. `scripts/render-demo.mjs` turns the pair into a clip of exactly the
 intended length, and a re-run produces the same video.
 
-The trade is that motion *within* a screen has to be asked for. A cursor glide
+The trade is that motion _within_ a screen has to be asked for. A cursor glide
 is N stills the script captures on purpose; a recorder does not pick it up free.
 
 ### The pointer is drawn into the page
@@ -101,7 +101,7 @@ so two screenshots of the same state are byte-identical.
 ### Two screens at once
 
 `realtime-two-up` has to show a candidate's phone and a matchmaker's laptop
-moving *together*; filming them separately and cutting between would demonstrate
+moving _together_; filming them separately and cutting between would demonstrate
 nothing, since the whole claim is simultaneity.
 
 So the `Director` takes a **companion page**. It belongs to the caller — its own
@@ -119,7 +119,7 @@ Two details are load-bearing:
   shot says nothing. `--two-up-gap 0` removes it if you want that.
 - **No cursor on the companion.** A clip has one pointer and it belongs to the
   page being driven. `Director.type` clicks its target directly and works on
-  either page, but `Director.click` *glides the pointer*, so it must not be
+  either page, but `Director.click` _glides the pointer_, so it must not be
   aimed at a companion locator — the pointer would move across the wrong screen
   to coordinates from the other one. Click companion controls directly and hold.
 
@@ -138,7 +138,7 @@ do, and identical on every re-run.
    Playwright script, not a test: it asserts nothing, and the real coverage
    stays in `tooling/e2e/specs/`.
 
-2. **Seed a photogenic world.** Give people real names *and real addresses*:
+2. **Seed a photogenic world.** Give people real names _and real addresses_:
    the seeder namespaces anything it has to invent, so an unnamed candidate
    shows on camera as `sam.e7cd29bdc@matchmaker-e2e.test`. Pass explicit `name`
    and `email` for everyone visible; `example.com` is reserved by RFC 2606, so
@@ -147,9 +147,9 @@ do, and identical on every re-run.
 
    The **username** needs a decision rather than a default. In the matchmaker's
    own workspace it only appears in the URL, which a screenshot does not show,
-   so the seeder's `<ns>.<key>` is fine. The *candidate* shell prints it under
+   so the seeder's `<ns>.<key>` is fine. The _candidate_ shell prints it under
    the matchmaker's name in two places — `candidate-view` and
-   `realtime-two-up` therefore pass an explicit one, and pass a *different* one
+   `realtime-two-up` therefore pass an explicit one, and pass a _different_ one
    each, because `capture:demo` seeds every scenario into a single backend and
    two captures claiming one username collide.
 
@@ -173,7 +173,7 @@ do, and identical on every re-run.
    await director.type(input, " Which one next?");         // typed, 3 chars a frame
    ```
 
-   The durations *are* the edit. Change them, re-render, and the clip re-paces
+   The durations _are_ the edit. Change them, re-render, and the clip re-paces
    without touching a browser.
 
 5. **Render and watch it.** `pnpm render:demo -- --name <name>`, then open the
@@ -242,7 +242,7 @@ what makes the film usable as a teleprompter. `--no-subtitles` renders it clean.
 Two things about them are not obvious:
 
 - **They are drawn in Chromium, not by ffmpeg.** This machine's ffmpeg is built
-  without libass *and* without libfreetype, so `subtitles` and `drawtext` are
+  without libass _and_ without libfreetype, so `subtitles` and `drawtext` are
   both missing and `overlay` is the only route text has into the picture. Each
   cue becomes a transparent PNG rendered by the browser already in the
   dependency tree, which also gets real line breaking and the project's own
@@ -294,12 +294,12 @@ capture and re-render that clip, or re-stitch at a lower `--speed`.
   still have an update in flight when the network goes quiet, so the opening
   frame catches one state and every frame after it another — which reads as a
   glitch, not a load. Wait on the thing you are about to photograph, by
-  *position* where position matters: `expect(list.getByRole("listitem")
+  _position_ where position matters: `expect(list.getByRole("listitem")
   .first()).toContainText("Sam Okonkwo")`, not merely that the row exists.
 
 - **Anything modal will ruin the shot.** Dismiss the push nudge and pin the
   theme in an `addInitScript` before the first navigation — an init script only
-  applies to documents opened *after* it is registered, so a page that is
+  applies to documents opened _after_ it is registered, so a page that is
   already loaded keeps running without it. The push nudge is the one to watch:
   it appears just after a message is sent, which is exactly where a chat demo
   ends.
@@ -308,7 +308,7 @@ capture and re-render that clip, or re-stitch at a lower `--speed`.
   whatever the field already holds, because it has to click to focus and the
   click lands the caret under the pointer — mid-sentence, in a composer holding
   a drafted reply. Pressing End does not survive the click, and in a textarea
-  only reaches the end of the *line*.
+  only reaches the end of the _line_.
 
 - **Locators that are fine in a spec can be ambiguous on camera.** A demo puts
   the app in states a spec never combines. A drafted reply's card carries its
@@ -319,7 +319,7 @@ capture and re-render that clip, or re-stitch at a lower `--speed`.
 - **Ordering is data, not layout.** The candidate list is ordered by the
   conversation's `lastMessageAt`, and the seeder ends every thread at the same
   `now`, so the whole book ties and the index breaks the tie on
-  `_creationTime`. Whoever you seed *last* is at the top. Seed the star of the
+  `_creationTime`. Whoever you seed _last_ is at the top. Seed the star of the
   demo last.
 
 - **Frames are gitignored.** One clip is ~70 PNGs at 2880×1620. Only what you
