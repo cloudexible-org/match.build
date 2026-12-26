@@ -29,10 +29,10 @@
     "@biomejs/biome": "catalog:",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "lefthook": "^2.3.2",
+    "lefthook": "^2.3.3",
     "portless": "^0.19.0",
     "turbo": "latest",
-    "turbo-ignore": "^2.11.14",
+    "turbo-ignore": "^2.11.17",
     "typescript": "catalog:"
   },
   "pnpm": {

@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "posthog-js": "^1.458.2",
+    "posthog-js": "^1.467.9",
     "react": "catalog:"
   },
   "devDependencies": {
